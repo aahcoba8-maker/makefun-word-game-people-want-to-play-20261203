@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllable Storm — build real words from falling syllables</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="rain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">⚡ SYLLABLE STORM</div>
+  <div class="top-stats">
+    <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="score-value">0</span></div>
+    <div class="stat"><span class="stat-label">STREAK</span><span class="stat-value" id="combo-value">×1 streak</span></div>
+    <div class="stat"><span class="stat-label">TIME</span><span class="stat-value" id="timer-value">60s</span></div>
+  </div>
+  <button class="mute-btn" id="mute-btn" type="button">🔊 Sound on</button>
+</header>
+<div class="timer-track"><div class="timer-bar" id="timer-bar"></div></div>
+
+<main class="board">
+  <section class="cloud-strip" aria-label="Next syllable">
+    <span class="cloud-label">☁️ NEXT UP IN THE STORM:</span>
+    <span id="next-tile"></span>
+    <span class="cloud-note">Syllables rain down — tap them in order to build a real word.</span>
+  </section>
+
+  <section class="tray-wrap" aria-label="Syllable tray">
+    <div class="section-title">YOUR TRAY — 7 SLOTS</div>
+    <div class="tray" id="tray"></div>
+  </section>
+
+  <section class="wordbar-wrap" aria-label="Word you are building">
+    <div class="section-title">WORD YOU ARE BUILDING — TAP TILES IN ORDER</div>
+    <div class="word-bar" id="word-bar"></div>
+    <div class="actions">
+      <button class="action-btn action-submit" id="submit-btn" type="button">✓ SUBMIT WORD (Enter)</button>
+      <button class="action-btn" id="clear-btn" type="button">↩ CLEAR</button>
+      <button class="action-btn action-toss" id="toss-btn" type="button">🗑 TOSS NEWEST (−5)</button>
+    </div>
+  </section>
+
+  <div class="feedback feedback-hidden" id="feedback" role="status"></div>
+
+  <section class="found-wrap" aria-label="Words you found">
+    <div class="section-title">WORDS YOU FOUND (<span id="found-count">0</span>)</div>
+    <ul class="found-list" id="found-list"></ul>
+    <p class="twist-line">THE TWIST: you never get letters — only syllables, and they rain down whether you are ready or not. Longer words and streaks score more.</p>
+  </section>
+</main>
+
+<footer class="foot">Syllable Storm — a word game built for make.fun · Keyboard: Enter submit · Backspace undo · T toss</footer>
+
+<!-- How-to-play screen: the rules, the controls and the twist, on screen. -->
+<div class="overlay" id="start-screen">
+  <div class="panel">
+    <h1>⚡ SYLLABLE STORM</h1>
+    <p class="tagline">Syllables rain from the sky. Build real words before the tray overflows.</p>
+    <ol class="rules">
+      <li><strong>Syllables rain down</strong> into your 7-slot tray — one word's pieces at a time, mixed up.</li>
+      <li><strong>Tap tray tiles in order</strong> to build a real English word in the word bar.</li>
+      <li><strong>SUBMIT the word:</strong> a real word clears its tiles and scores — 10 points per letter, plus a streak bonus for words in a row.</li>
+      <li><strong>Wrong guess?</strong> The tiles stay, your streak breaks. <strong>TOSS</strong> drops the newest tile for −5 points when you are stuck.</li>
+    </ol>
+    <p class="controls-line">🖱️ Click tiles to build &nbsp;·&nbsp; ⌨️ Enter = submit · Backspace = undo · T = toss</p>
+    <div class="round-pick" role="group" aria-label="Round length">
+      <button class="round-btn round-selected" type="button" data-seconds="60">⏱ 60s — STANDARD</button>
+      <button class="round-btn" type="button" data-seconds="20">⚡ 20s — QUICK</button>
+    </div>
+    <button class="start-btn" id="start-btn" type="button">▶ START THE STORM</button>
+  </div>
+</div>
+
+<!-- End-of-round screen: score, words, best word, title. -->
+<div class="overlay overlay-hidden" id="end-screen">
+  <div class="panel">
+    <h1>⛈️ TIME'S UP!</h1>
+    <div class="final-score-label">FINAL SCORE</div>
+    <div class="final-score" id="final-score">0</div>
+    <div class="final-title" id="final-title"></div>
+    <p class="final-words" id="final-words"></p>
+    <p class="final-best" id="final-best"></p>
+    <p class="final-stats" id="final-stats"></p>
+    <button class="start-btn" id="play-again-btn" type="button">↻ PLAY AGAIN</button>
+  </div>
+</div>
+
+<script type="module" src="./bootstrap.js"></script>
+</body>
+</html>
